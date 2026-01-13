@@ -1,0 +1,1189 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Plan AI for Healthcre VietNam 2026-2035</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: #f5f7fa;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 3rem 2rem;
+            text-align: center;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+
+        .header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+        }
+
+        .header p {
+            font-size: 1.2rem;
+            opacity: 0.9;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+            max-width: 1400px;
+            margin: -2rem auto 2rem;
+            padding: 0 2rem;
+        }
+
+        .stat-card {
+            background: white;
+            padding: 2rem;
+            border-radius: 12px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.07);
+            border-left: 4px solid;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 12px rgba(0,0,0,0.15);
+        }
+
+        .stat-card.blue { border-color: #667eea; }
+        .stat-card.green { border-color: #10b981; }
+        .stat-card.purple { border-color: #8b5cf6; }
+        .stat-card.orange { border-color: #f59e0b; }
+
+        .stat-card h3 {
+            font-size: 0.9rem;
+            color: #6b7280;
+            margin-bottom: 0.5rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .stat-card .value {
+            font-size: 2.5rem;
+            font-weight: bold;
+            margin-bottom: 0.5rem;
+        }
+
+        .stat-card.blue .value { color: #667eea; }
+        .stat-card.green .value { color: #10b981; }
+        .stat-card.purple .value { color: #8b5cf6; }
+        .stat-card.orange .value { color: #f59e0b; }
+
+        .stat-card .subtitle {
+            font-size: 0.85rem;
+            color: #9ca3af;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        .section {
+            background: white;
+            padding: 2.5rem;
+            margin-bottom: 2rem;
+            border-radius: 12px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.06);
+        }
+
+        .section-title {
+            font-size: 1.8rem;
+            color: #1f2937;
+            margin-bottom: 1.5rem;
+            padding-bottom: 0.75rem;
+            border-bottom: 3px solid #667eea;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .section-title::before {
+            content: '';
+            width: 8px;
+            height: 32px;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            border-radius: 4px;
+        }
+
+        .table-wrapper {
+            overflow-x: auto;
+            margin: 1.5rem 0;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.95rem;
+        }
+
+        thead {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+        }
+
+        th {
+            padding: 1rem;
+            text-align: left;
+            font-weight: 600;
+            text-transform: uppercase;
+            font-size: 0.85rem;
+            letter-spacing: 0.5px;
+        }
+
+        td {
+            padding: 0.9rem 1rem;
+            border-bottom: 1px solid #e5e7eb;
+        }
+
+        tbody tr:hover {
+            background: #f9fafb;
+        }
+
+        tbody tr:nth-child(even) {
+            background: #fafbfc;
+        }
+
+        .phase-card {
+            background: linear-gradient(135deg, #f3f4f6 0%, #e5e7eb 100%);
+            padding: 2rem;
+            margin: 1.5rem 0;
+            border-radius: 12px;
+            border-left: 6px solid #667eea;
+        }
+
+        .phase-card h3 {
+            color: #667eea;
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .phase-card .budget {
+            font-size: 2rem;
+            font-weight: bold;
+            color: #1f2937;
+            margin-bottom: 1rem;
+        }
+
+        .breakdown-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.5rem;
+            margin-top: 1.5rem;
+        }
+
+        .breakdown-item {
+            background: white;
+            padding: 1.5rem;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+        }
+
+        .breakdown-item h4 {
+            color: #667eea;
+            margin-bottom: 0.75rem;
+            font-size: 1.1rem;
+        }
+
+        .breakdown-item .amount {
+            font-size: 1.8rem;
+            font-weight: bold;
+            color: #1f2937;
+            margin-bottom: 1rem;
+        }
+
+        .breakdown-item ul {
+            list-style: none;
+            padding-left: 0;
+        }
+
+        .breakdown-item li {
+            padding: 0.4rem 0;
+            padding-left: 1.5rem;
+            position: relative;
+            font-size: 0.9rem;
+            color: #4b5563;
+        }
+
+        .breakdown-item li::before {
+            content: '✓';
+            position: absolute;
+            left: 0;
+            color: #10b981;
+            font-weight: bold;
+        }
+
+        .comparison-table {
+            margin: 2rem 0;
+        }
+
+        .comparison-table td:first-child {
+            font-weight: 600;
+            color: #1f2937;
+        }
+
+        .improvement {
+            color: #10b981;
+            font-weight: bold;
+        }
+
+        .current {
+            color: #ef4444;
+        }
+
+        .highlight-box {
+            background: linear-gradient(135deg, #fef3c7 0%, #fde68a 100%);
+            padding: 1.5rem;
+            border-radius: 8px;
+            border-left: 4px solid #f59e0b;
+            margin: 1.5rem 0;
+        }
+
+        .highlight-box h4 {
+            color: #92400e;
+            margin-bottom: 0.75rem;
+        }
+
+        .highlight-box p {
+            color: #78350f;
+            line-height: 1.7;
+        }
+
+        .success-box {
+            background: linear-gradient(135deg, #d1fae5 0%, #a7f3d0 100%);
+            padding: 1.5rem;
+            border-radius: 8px;
+            border-left: 4px solid #10b981;
+            margin: 1.5rem 0;
+        }
+
+        .success-box h4 {
+            color: #065f46;
+            margin-bottom: 0.75rem;
+        }
+
+        .kpi-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+            margin: 1.5rem 0;
+        }
+
+        .kpi-item {
+            background: #f9fafb;
+            padding: 1rem;
+            border-radius: 8px;
+            border-left: 3px solid #667eea;
+        }
+
+        .kpi-item .label {
+            font-size: 0.85rem;
+            color: #6b7280;
+            margin-bottom: 0.5rem;
+        }
+
+        .kpi-item .value {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: #1f2937;
+        }
+
+        .timeline {
+            position: relative;
+            padding-left: 2rem;
+            margin: 2rem 0;
+        }
+
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0;
+            bottom: 0;
+            width: 3px;
+            background: linear-gradient(180deg, #667eea, #764ba2);
+        }
+
+        .timeline-item {
+            position: relative;
+            margin-bottom: 2rem;
+            padding-left: 2rem;
+        }
+
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            left: -2.4rem;
+            top: 0.5rem;
+            width: 12px;
+            height: 12px;
+            background: #667eea;
+            border-radius: 50%;
+            border: 3px solid white;
+            box-shadow: 0 0 0 3px #667eea;
+        }
+
+        .timeline-item h4 {
+            color: #667eea;
+            margin-bottom: 0.5rem;
+        }
+
+        .roi-chart {
+            background: linear-gradient(135deg, #ecfdf5 0%, #d1fae5 100%);
+            padding: 2rem;
+            border-radius: 12px;
+            margin: 2rem 0;
+            text-align: center;
+        }
+
+        .roi-chart h3 {
+            color: #065f46;
+            margin-bottom: 1.5rem;
+        }
+
+        .roi-value {
+            font-size: 4rem;
+            font-weight: bold;
+            color: #10b981;
+            margin: 1rem 0;
+        }
+
+        .conclusion {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 3rem;
+            border-radius: 12px;
+            margin-top: 3rem;
+        }
+
+        .conclusion h2 {
+            font-size: 2rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .conclusion-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin-top: 2rem;
+        }
+
+        .conclusion-item {
+            background: rgba(255,255,255,0.1);
+            padding: 1.5rem;
+            border-radius: 8px;
+            backdrop-filter: blur(10px);
+        }
+
+        .conclusion-item h4 {
+            margin-bottom: 0.75rem;
+            font-size: 1.1rem;
+        }
+
+        @media print {
+            .header {
+                background: #667eea;
+                color: white;
+                -webkit-print-color-adjust: exact;
+                print-color-adjust: exact;
+            }
+            
+            .stat-card, .section {
+                page-break-inside: avoid;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .header h1 {
+                font-size: 1.8rem;
+            }
+
+            .stats-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .table-wrapper {
+                font-size: 0.85rem;
+            }
+
+            th, td {
+                padding: 0.5rem;
+            }
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 0.25rem 0.75rem;
+            border-radius: 12px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            margin-left: 0.5rem;
+        }
+
+        .badge.success {
+            background: #d1fae5;
+            color: #065f46;
+        }
+
+        .badge.warning {
+            background: #fef3c7;
+            color: #92400e;
+        }
+
+        .badge.info {
+            background: #dbeafe;
+            color: #1e40af;
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1> KẾ HOẠCH ĐẦU TƯ AI Y TẾ VIỆT NAM 2026-2035</h1>
+        <p><b>Mục tiêu: Lấy Người Bệnh Làm Trung Tâm</b></p>
+        <p>@2026 BinhMinhAI</p>
+       
+    </div>
+
+    <div class="stats-grid">
+        <div class="stat-card blue">
+            <h3>Tổng Đầu Tư</h3>
+            <div class="value">$3.5B</div>
+            <div class="subtitle">10 năm (2026-2035)</div>
+        </div>
+        <div class="stat-card green">
+            <h3>Tiết Kiệm Dự Kiến</h3>
+            <div class="value">$15B</div>
+            <div class="subtitle">Tích lũy đến 2035</div>
+        </div>
+        <div class="stat-card purple">
+            <h3>ROI Cuối Cùng</h3>
+            <div class="value">5.6:1</div>
+            <div class="subtitle">Mỗi $1 → $5.6 lợi ích</div>
+        </div>
+        <div class="stat-card orange">
+            <h3>Hoàn Vốn</h3>
+            <div class="value">3 năm</div>
+            <div class="subtitle">Break-even đầu 2029</div>
+        </div>
+    </div>
+
+    <div class="container">
+        <!-- Section 1: Tổng quan -->
+        <section class="section">
+            <h2 class="section-title">I. TỔNG QUAN NGÂN SÁCH 10 NĂM</h2>
+            
+            <div class="table-wrapper">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Hạng mục</th>
+                            <th>Tổng (triệu USD)</th>
+                            <th>% Tổng</th>
+                            <th>Ghi chú</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Hạ tầng công nghệ</strong></td>
+                            <td>1,270</td>
+                            <td>36%</td>
+                            <td>Data centers, cloud, network, security</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Nguồn nhân lực</strong></td>
+                            <td>1,365</td>
+                            <td>39%</td>
+                            <td>Training, salaries, recruitment, retention</td>
+                        </tr>
+                        <tr>
+                            <td><strong>R&D & Innovation</strong></td>
+                            <td>565</td>
+                            <td>16%</td>
+                            <td>Research, trials, validation, publications</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Vận hành & Giám sát</strong></td>
+                            <td>300</td>
+                            <td>9%</td>
+                            <td>Monitoring, QA, maintenance</td>
+                        </tr>
+                        <tr style="background: #f3f4f6; font-weight: bold;">
+                            <td>TỔNG ĐẦU TƯ</td>
+                            <td>3,500</td>
+                            <td>100%</td>
+                            <td></td>
+                        </tr>
+                        <tr style="background: #d1fae5;">
+                            <td><strong>Tiết kiệm dự kiến</strong></td>
+                            <td>10,550</td>
+                            <td>-</td>
+                            <td>Cumulative 2026-2035</td>
+                        </tr>
+                        <tr style="background: #a7f3d0;">
+                            <td><strong>Lợi nhuận ròng</strong></td>
+                            <td>7,050</td>
+                            <td>-</td>
+                            <td>ROI: 5.6:1</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="highlight-box">
+                <h4>📊 Phân bổ ngân sách hợp lý</h4>
+                <p>39% cho nguồn nhân lực phản ánh đúng thực tế rằng con người là trung tâm của chuyển đổi số y tế. Đầu tư vào hạ tầng (36%) và R&D (16%) đảm bảo nền tảng công nghệ vững chắc và không ngừng đổi mới.</p>
+            </div>
+        </section>
+
+        <!-- Section 2: Giai đoạn 1 -->
+        <section class="section">
+            <h2 class="section-title">II. GIAI ĐOẠN 1: NỀN TẢNG (2026-2027)</h2>
+            
+            <div class="phase-card">
+                <h3>Giai đoạn 1: Xây dựng Nền tảng</h3>
+                <div class="budget">$150 triệu USD</div>
+                <p>Thời gian: 24 tháng (2026-2027)</p>
+            </div>
+
+            <div class="breakdown-grid">
+                <div class="breakdown-item">
+                    <h4>Hạ tầng công nghệ</h4>
+                    <div class="amount">$80M</div>
+                    <ul>
+                        <li>Data Center Quốc gia: $35M</li>
+                        <li>Cloud Infrastructure: $20M</li>
+                        <li>Network Upgrade: $15M</li>
+                        <li>Cybersecurity: $10M</li>
+                    </ul>
+                </div>
+
+                <div class="breakdown-item">
+                    <h4>Nguồn nhân lực</h4>
+                    <div class="amount">$45M</div>
+                    <ul>
+                        <li>50 AI Specialists: $4M</li>
+                        <li>5,000 Bác sĩ: $10M</li>
+                        <li>8,000 Điều dưỡng: $6.4M</li>
+                        <li>500 Lãnh đạo: $2.5M</li>
+                        <li>Recruitment: $22.1M</li>
+                    </ul>
+                </div>
+
+                <div class="breakdown-item">
+                    <h4>R&D</h4>
+                    <div class="amount">$25M</div>
+                    <ul>
+                        <li>Chuẩn hóa dữ liệu: $10M</li>
+                        <li>Pilot studies: $8M</li>
+                        <li>Tech partnerships: $5M</li>
+                        <li>Research grants: $2M</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="success-box">
+                <h4>✅ KPIs Giai đoạn 1</h4>
+                <div class="kpi-grid">
+                    <div class="kpi-item">
+                        <div class="label">Bệnh viện có EMR</div>
+                        <div class="value">200</div>
+                    </div>
+                    <div class="kpi-item">
+                        <div class="label">Bác sĩ đào tạo</div>
+                        <div class="value">5,000</div>
+                    </div>
+                    <div class="kpi-item">
+                        <div class="label">Hồ sơ số hóa</div>
+                        <div class="value">10M</div>
+                    </div>
+                    <div class="kpi-item">
+                        <div class="label">Luật AI Y tế</div>
+                        <div class="value">✓ Ban hành</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 3: Giai đoạn 2 -->
+        <section class="section">
+            <h2 class="section-title">III. GIAI ĐOẠN 2: THÍ ĐIỂM (2027-2028)</h2>
+            
+            <div class="phase-card">
+                <h3>Giai đoạn 2: Triển khai Thí điểm</h3>
+                <div class="budget">$200 triệu USD</div>
+                <p>Thời gian: 12 tháng (2027-2028)</p>
+            </div>
+
+            <div class="breakdown-grid">
+                <div class="breakdown-item">
+                    <h4>Hạ tầng</h4>
+                    <div class="amount">$60M</div>
+                    <ul>
+                        <li>20 BV Pilot: $25M</li>
+                        <li>AI Workstations: $15M</li>
+                        <li>HIS Integration: $12M</li>
+                        <li>Monitoring: $8M</li>
+                    </ul>
+                </div>
+
+                <div class="breakdown-item">
+                    <h4>Nguồn nhân lực</h4>
+                    <div class="amount">$80M</div>
+                    <ul>
+                        <li>100 AI Specialists: $7M</li>
+                        <li>10,000 Bác sĩ: $18M</li>
+                        <li>17,000 Điều dưỡng: $11.9M</li>
+                        <li>Clinical Champions: $10M</li>
+                        <li>Salaries: $33.1M</li>
+                    </ul>
+                </div>
+
+                <div class="breakdown-item">
+                    <h4>R&D & Validation</h4>
+                    <div class="amount">$60M</div>
+                    <ul>
+                        <li>5 RCTs: $25M</li>
+                        <li>Model Development: $15M</li>
+                        <li>External Validation: $10M</li>
+                        <li>Publications: $10M</li>
+                    </ul>
+                </div>
+            </div>
+
+            <h3 style="margin-top: 2rem; color: #667eea;">5 Use Cases Ưu tiên</h3>
+            <div class="table-wrapper">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Use Case</th>
+                            <th>Mục tiêu</th>
+                            <th>Budget (triệu USD)</th>
+                            <th>Impact dự kiến</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>1. Chẩn đoán hình ảnh</strong></td>
+                            <td>Phát hiện ung thư phổi trên X-quang</td>
+                            <td>6</td>
+                            <td>Sensitivity ≥95%, giảm 50% thời gian chẩn đoán</td>
+                        </tr>
+                        <tr>
+                            <td><strong>2. Sepsis prediction</strong></td>
+                            <td>Cảnh báo sớm 12-24h</td>
+                            <td>7</td>
+                            <td>Giảm 25-30% tử vong do sepsis</td>
+                        </tr>
+                        <tr>
+                            <td><strong>3. Medication safety</strong></td>
+                            <td>Kiểm tra tương tác thuốc</td>
+                            <td>5</td>
+                            <td>Giảm 60% lỗi kê đơn</td>
+                        </tr>
+                        <tr>
+                            <td><strong>4. ED triage</strong></td>
+                            <td>Phân loại mức độ cấp cứu</td>
+                            <td>4</td>
+                            <td>Giảm 40% thời gian chờ</td>
+                        </tr>
+                        <tr>
+                            <td><strong>5. Readmission prediction</strong></td>
+                            <td>Dự đoán tái nhập viện</td>
+                            <td>3</td>
+                            <td>Giảm 20% tái nhập viện 30 ngày</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- Section 4: Giai đoạn 3 -->
+        <section class="section">
+            <h2 class="section-title">IV. GIAI ĐOẠN 3: MỞ RỘNG (2028-2030)</h2>
+            
+            <div class="phase-card">
+                <h3>Giai đoạn 3: Mở rộng Quốc gia</h3>
+                <div class="budget">$1,000 triệu USD</div>
+                <p>Thời gian: 24 tháng (2028-2030)</p>
+            </div>
+
+            <div class="breakdown-grid">
+                <div class="breakdown-item">
+                    <h4>Hạ tầng mở rộng</h4>
+                    <div class="amount">$400M</div>
+                    <ul>
+                        <li>63 BV Tỉnh/Thành: $180M</li>
+                        <li>500 TT Y tế Huyện: $120M</li>
+                        <li>50 Trạm XH: $20M</li>
+                        <li>National Backbone: $50M</li>
+                        <li>Security Upgrade: $30M</li>
+                    </ul>
+                </div>
+
+                <div class="breakdown-item">
+                    <h4>Nguồn nhân lực</h4>
+                    <div class="amount">$360M</div>
+                    <ul>
+                        <li>250 AI Specialists: $15M</li>
+                        <li>50,000 Bác sĩ: $75M</li>
+                        <li>100,000 Điều dưỡng: $60M</li>
+                        <li>Continuous Education: $80M</li>
+                        <li>Retention: $130M</li>
+                    </ul>
+                </div>
+
+                <div class="breakdown-item">
+                    <h4>Operations & R&D</h4>
+                    <div class="amount">$240M</div>
+                    <ul>
+                        <li>Monitoring Center: $40M</li>
+                        <li>Quality Assurance: $60M</li>
+                        <li>Federated Learning: $50M</li>
+                        <li>Advanced R&D: $60M</li>
+                        <li>Int'l Collaboration: $30M</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="highlight-box">
+                <h4>🎯 Mục tiêu Giai đoạn 3</h4>
+                <p><strong>Phủ sóng 70% dân số</strong> (68 triệu người) - Từ thành phố lớn đến huyện, đảm bảo công bằng trong tiếp cận AI y tế. Mỗi ngày xử lý 500,000+ quyết định lâm sàng với AI, duy trì độ chính xác >96%.</p>
+            </div>
+        </section>
+
+        <!-- Section 5: So sánh hiệu quả -->
+        <section class="section">
+            <h2 class="section-title">V. SO SÁNH ĐỊNH LƯỢNG: HIỆN TẠI VS AI</h2>
+            
+            <div class="table-wrapper comparison-table">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Chỉ tiêu</th>
+                            <th>Đơn vị</th>
+                            <th>Hiện tại (2026)</th>
+                            <th>Với AI (2030)</th>
+                            <th>Với AI (2035)</th>
+                            <th>Cải thiện</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr style="background: #f3f4f6;">
+                            <td colspan="6"><strong>CHẤT LƯỢNG CHĂM SÓC</strong></td>
+                        </tr>
+                        <tr>
+                            <td>Độ chính xác chẩn đoán</td>
+                            <td>%</td>
+                            <td class="current">78</td>
+                            <td>95</td>
+                            <td>98</td>
+                            <td class="improvement">+25.6%</td>
+                        </tr>
+                        <tr>
+                            <td>Thời gian chẩn đoán</td>
+                            <td>ngày</td>
+                            <td class="current">14</td>
+                            <td>6</td>
+                            <td>4</td>
+                            <td class="improvement">-71%</td>
+                        </tr>
+                        <tr>
+                            <td>Tỷ lệ lỗi y tế</td>
+                            <td>%</td>
+                            <td class="current">15</td>
+                            <td>3</td>
+                            <td>0.5</td>
+                            <td class="improvement">-96.7%</td>
+                        </tr>
+                        <tr style="background: #f3f4f6;">
+                            <td colspan="6"><strong>KẾT QUẢ LÂM SÀNG</strong></td>
+                        </tr>
+                        <tr>
+                            <td>Tử vong (major conditions)</td>
+                            <td>per 100k</td>
+                            <td class="current">142</td>
+                            <td>95</td>
+                            <td>75</td>
+                            <td class="improvement">-47%</td>
+                        </tr>
+                        <tr>
+                            <td>Tái nhập viện 30 ngày</td>
+                            <td>%</td>
+                            <td class="current">18</td>
+                            <td>12</td>
+                            <td>9</td>
+                            <td class="improvement">-50%</td>
+                        </tr>
+                        <tr style="background: #f3f4f6;">
+                            <td colspan="6"><strong>TÀI CHÍNH</strong></td>
+                        </tr>
+                        <tr>
+                            <td>Chi phí/bệnh nhân</td>
+                            <td>USD</td>
+                            <td class="current">450</td>
+                            <td>350</td>
+                            <td>305</td>
+                            <td class="improvement">-32%</td>
+                        </tr>
+                        <tr>
+                            <td>Ngày nằm viện TB</td>
+                            <td>ngày</td>
+                            <td class="current">6.8</td>
+                            <td>5.1</td>
+                            <td>4.2</td>
+                            <td class="improvement">-38%</td>
+                        </tr>
+                        <tr style="background: #f3f4f6;">
+                            <td colspan="6"><strong>HÀI LÒNG</strong></td>
+                        </tr>
+                        <tr>
+                            <td>Hài lòng bệnh nhân</td>
+                            <td>%</td>
+                            <td class="current">65</td>
+                            <td>85</td>
+                            <td>92</td>
+                            <td class="improvement">+42%</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="success-box">
+                <h4>🏆 Tác động lên Người bệnh (2035)</h4>
+                <div class="kpi-grid">
+                    <div class="kpi-item">
+                        <div class="label">Mạng sống cứu được/năm</div>
+                        <div class="value">6,500</div>
+                    </div>
+                    <div class="kpi-item">
+                        <div class="label">Tiết kiệm cho người dân</div>
+                        <div class="value">$1.7B/năm</div>
+                    </div>
+                    <div class="kpi-item">
+                        <div class="label">Giảm thời gian chờ</div>
+                        <div class="value">70%</div>
+                    </div>
+                    <div class="kpi-item">
+                        <div class="label">Tăng tuổi thọ TB</div>
+                        <div class="value">+2.3 năm</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 6: ROI Timeline -->
+        <section class="section">
+            <h2 class="section-title">VI. PHÂN TÍCH ROI CHI TIẾT</h2>
+            
+            <div class="roi-chart">
+                <h3>Return on Investment (ROI)</h3>
+                <div class="roi-value">5.6:1</div>
+                <p style="color: #065f46; font-size: 1.1rem;">Mỗi $1 đầu tư → $5.6 lợi ích cho xã hội</p>
+            </div>
+
+            <div class="timeline">
+                <div class="timeline-item">
+                    <h4>2026-2028: Giai đoạn đầu tư ròng</h4>
+                    <p>Tổng đầu tư: $600M | Tiết kiệm: $350M | Lỗ tích lũy: -$250M</p>
+                    <span class="badge warning">Giai đoạn đầu tư</span>
+                </div>
+
+                <div class="timeline-item">
+                    <h4>2029: Điểm hòa vốn (Break-even)</h4>
+                    <p>Tích lũy chuyển dương: +$50M | ROI đạt 2.2:1</p>
+                    <span class="badge info">Milestone quan trọng</span>
+                </div>
+
+                <div class="timeline-item">
+                    <h4>2030: Bắt đầu sinh lời</h4>
+                    <p>Tích lũy: +$700M | ROI: 3.4:1 | Tiết kiệm $850M/năm</p>
+                    <span class="badge success">Giai đoạn lợi nhuận</span>
+                </div>
+
+                <div class="timeline-item">
+                    <h4>2035: Đạt mục tiêu cuối</h4>
+                    <p>Tích lũy: +$7,050M | ROI: 5.6:1 | Tiết kiệm $1,700M/năm</p>
+                    <span class="badge success">Thành công vượt mức</span>
+                </div>
+            </div>
+
+            <h3 style="margin-top: 2rem; color: #667eea;">Nguồn tiết kiệm theo năm (triệu USD)</h3>
+            <div class="table-wrapper">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Nguồn tiết kiệm</th>
+                            <th>2028</th>
+                            <th>2030</th>
+                            <th>2035</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Giảm lỗi y tế</td>
+                            <td>50</td>
+                            <td>250</td>
+                            <td>420</td>
+                        </tr>
+                        <tr>
+                            <td>Tối ưu thuốc</td>
+                            <td>30</td>
+                            <td>120</td>
+                            <td>210</td>
+                        </tr>
+                        <tr>
+                            <td>Giảm tái nhập viện</td>
+                            <td>40</td>
+                            <td>180</td>
+                            <td>310</td>
+                        </tr>
+                        <tr>
+                            <td>Tối ưu xét nghiệm</td>
+                            <td>25</td>
+                            <td>100</td>
+                            <td>180</td>
+                        </tr>
+                        <tr>
+                            <td>Giảm ngày nằm viện</td>
+                            <td>80</td>
+                            <td>340</td>
+                            <td>580</td>
+                        </tr>
+                        <tr>
+                            <td>Tăng năng suất</td>
+                            <td>75</td>
+                            <td>260</td>
+                            <td>450</td>
+                        </tr>
+                        <tr style="background: #d1fae5; font-weight: bold;">
+                            <td>TỔNG</td>
+                            <td>300</td>
+                            <td>1,250</td>
+                            <td>2,150</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- Section 7: Nguồn nhân lực -->
+        <section class="section">
+            <h2 class="section-title">VII. KẾ HOẠCH NGUỒN NHÂN LỰC</h2>
+            
+            <div class="table-wrapper">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Nhóm</th>
+                            <th>2026</th>
+                            <th>2030</th>
+                            <th>2035</th>
+                            <th>Tổng cần đào tạo</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Bác sĩ được đào tạo AI</strong></td>
+                            <td>5,000</td>
+                            <td>85,000</td>
+                            <td>95,000</td>
+                            <td>95,000 (100% tổng số)</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Điều dưỡng được đào tạo</strong></td>
+                            <td>8,000</td>
+                            <td>150,000</td>
+                            <td>180,000</td>
+                            <td>180,000 (100% tổng số)</td>
+                        </tr>
+                        <tr>
+                            <td><strong>AI Specialists</strong></td>
+                            <td>50</td>
+                            <td>1,500</td>
+                            <td>3,000</td>
+                            <td>3,000</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Data Scientists</strong></td>
+                            <td>100</td>
+                            <td>1,800</td>
+                            <td>3,500</td>
+                            <td>3,500</td>
+                        </tr>
+                        <tr style="background: #f3f4f6; font-weight: bold;">
+                            <td>TỔNG</td>
+                            <td>13,150</td>
+                            <td>238,300</td>
+                            <td>281,500</td>
+                            <td>281,500</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="breakdown-grid" style="margin-top: 2rem;">
+                <div class="breakdown-item">
+                    <h4>Chi phí đào tạo tổng</h4>
+                    <div class="amount">$623.8M</div>
+                    <p>Bình quân: $2,188/người cho 10 năm</p>
+                </div>
+
+                <div class="breakdown-item">
+                    <h4>Tốc độ đào tạo</h4>
+                    <div class="amount">9,500</div>
+                    <p>Bác sĩ/năm qua 20 trung tâm đào tạo</p>
+                </div>
+
+                <div class="breakdown-item">
+                    <h4>Retention rate mục tiêu</h4>
+                    <div class="amount">85%</div>
+                    <p>Qua chính sách lương thưởng hấp dẫn</p>
+                </div>
+            </div>
+
+            <div class="highlight-box">
+                <h4>🎓 Chương trình đào tạo 3 cấp độ</h4>
+                <p><strong>Cấp 1 - Lãnh đạo (2 ngày):</strong> AI strategy, governance, ROI<br>
+                <strong>Cấp 2 - Bác sĩ/ĐD (20-40 giờ):</strong> AI basics, hands-on practice, 100 cases<br>
+                <strong>Cấp 3 - Technical (40 giờ):</strong> ML fundamentals, model validation, integration</p>
+            </div>
+        </section>
+
+        <!-- Section 8: Công bằng -->
+        <section class="section">
+            <h2 class="section-title">VIII. CÔNG BẰNG TRONG TIẾP CẬN</h2>
+            
+            <div class="table-wrapper">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Chỉ tiêu</th>
+                            <th>Thành thị</th>
+                            <th>Nông thôn</th>
+                            <th>Khoảng cách</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr style="background: #fef3c7;">
+                            <td colspan="4"><strong>2026 - Hiện tại</strong></td>
+                        </tr>
+                        <tr>
+                            <td>Tiếp cận BV có AI</td>
+                            <td>15%</td>
+                            <td>2%</td>
+                            <td class="current">13%</td>
+                        </tr>
+                        <tr>
+                            <td>Chất lượng chẩn đoán</td>
+                            <td>82%</td>
+                            <td>68%</td>
+                            <td class="current">14%</td>
+                        </tr>
+                        <tr style="background: #dbeafe;">
+                            <td colspan="4"><strong>2030 - Mục tiêu</strong></td>
+                        </tr>
+                        <tr>
+                            <td>Tiếp cận BV có AI</td>
+                            <td>85%</td>
+                            <td>65%</td>
+                            <td>20%</td>
+                        </tr>
+                        <tr>
+                            <td>Chất lượng chẩn đoán</td>
+                            <td>96%</td>
+                            <td>92%</td>
+                            <td>4%</td>
+                        </tr>
+                        <tr style="background: #d1fae5;">
+                            <td colspan="4"><strong>2035 - Mục tiêu</strong></td>
+                        </tr>
+                        <tr>
+                            <td>Tiếp cận BV có AI</td>
+                            <td>98%</td>
+                            <td>92%</td>
+                            <td>6%</td>
+                        </tr>
+                        <tr>
+                            <td>Chất lượng chẩn đoán</td>
+                            <td>98%</td>
+                            <td>96%</td>
+                            <td class="improvement">2%</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="success-box">
+                <h4>✅ Mục tiêu công bằng</h4>
+                <p><strong>Giảm khoảng cách urban-rural từ 14% xuống 2%</strong> - Đảm bảo người dân ở vùng sâu vùng xa cũng được hưởng lợi từ AI y tế. Đầu tư ưu tiên vào 500 trung tâm y tế huyện và 2,000 trạm y tế xã.</p>
+            </div>
+        </section>
+
+        <!-- Conclusion -->
+        <div class="conclusion">
+            <h2>🎯 KẾT LUẬN: KẾ HOẠCH HOÀN TOÀN KHẢ THI</h2>
+            
+            <div class="conclusion-grid">
+                <div class="conclusion-item">
+                    <h4>✅ Khả thi Tài chính</h4>
+                    <p>$350M/năm = 2.4% ngân sách y tế hiện tại<br>
+                    ROI 5.6:1 sau 10 năm<br>
+                    Break-even chỉ sau 3 năm</p>
+                </div>
+
+                <div class="conclusion-item">
+                    <h4>✅ Khả thi Nhân lực</h4>
+                    <p>9,500 bác sĩ/năm với 20 TT đào tạo<br>
+                    300 AI specialists/năm qua scholarship<br>
+                    Retention 85% qua chính sách lương</p>
+                </div>
+
+                <div class="conclusion-item">
+                    <h4>✅ Khả thi Công nghệ</h4>
+                    <p>Sử dụng công nghệ đã proven<br>
+                    Cloud + On-premise hybrid<br>
+                    Không cần phát minh lại</p>
+                </div>
+
+                <div class="conclusion-item">
+                    <h4>✅ Khả thi Xã hội</h4>
+                    <p>98M dân = thị trường lớn<br>
+                    Literacy 95% = chấp nhận cao<br>
+                    Government support mạnh</p>
+                </div>
+            </div>
+
+            <div style="margin-top: 2rem; padding-top: 2rem; border-top: 2px solid rgba(255,255,255,0.2); text-align: center;">
+                <h3 style="font-size: 1.5rem; margin-bottom: 1rem;">🏆 TẦM NHÌN 2035</h3>
+                <p style="font-size: 1.1rem; line-height: 1.8;">
+                    Biến Việt Nam thành <strong>Leader trong AI Y tế ASEAN</strong><br>
+                    Cải thiện chất lượng cuộc sống cho <strong>98 triệu người dân</strong><br>
+                    Cứu <strong>6,500 mạng sống mỗi năm</strong><br>
+                    <strong>Lấy người bệnh làm trung tâm</strong> - Thành hiện thực!
+                </p>
+            </div>
+        </div>
+
+        <div style="text-align: center; padding: 2rem; color: #6b7280; font-size: 0.9rem;">
+            <p>Báo cáo chi tiết - Kế hoạch Đầu tư AI Y tế Việt Nam 2026-2035</p>
+            <p>Ngày lập: Tháng 1, 2026 | Phiên bản 1.0</p>
+        </div>
+    </div>
+</body>
+</html>
